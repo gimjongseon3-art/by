@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>백야(白夜) : 피의 동호회</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Nosifer&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-red: #8b0000;
+            --text-gray: #ccc;
+            --bg-black: #050505;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Nanum Myeongjo', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- 인트로 섹션 --- */
+        #intro {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: url('https://i.ifh.cc/5ZdB9z.jpg') no-repeat center center/cover;
+            overflow: hidden;
+        }
+
+        /* 배경 일렁이는 효과 */
+        #intro::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            animation: fog-move 8s ease-in-out infinite;
+        }
+
+        @keyframes fog-move {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .title-img {
+            z-index: 2;
+            max-width: 80%;
+            margin-bottom: 50px;
+            filter: drop-shadow(0 0 10px rgba(255,0,0,0.5));
+        }
+
+        .enter-btn {
+            z-index: 2;
+            padding: 15px 50px;
+            background-color: var(--main-red);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.8);
+            transition: 0.3s;
+            text-decoration: none;
+            letter-spacing: 5px;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff0000;
+        }
+
+        /* --- 메인 콘텐츠 --- */
+        #main-content {
+            display: none; /* 시작 시 숨김 */
+            padding: 50px 10%;
+            background: linear-gradient(to bottom, #000, #1a1a1a);
+        }
+
+        section { margin-bottom: 100px; padding-top: 50px; }
+        
+        h2 {
+            border-left: 5px solid var(--main-red);
+            padding-left: 15px;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #eee;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 5px;
+            line-height: 1.8;
+            border: 1px solid #333;
+        }
+
+        /* 학교 구조 테이블 */
+        .map-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .map-table td {
+            padding: 15px;
+            border-bottom: 1px solid #444;
+        }
+        .floor { color: var(--main-red); font-weight: bold; width: 150px; }
+
+        /* 캐릭터 카드 */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .char-card {
+            background: #111;
+            border: 1px solid #333;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        .char-card:hover { border-color: var(--main-red); }
+        .char-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            filter: grayscale(50%);
+        }
+        .char-info h3 { margin: 10px 0; color: var(--main-red); }
+        .char-detail { font-size: 0.9rem; color: #aaa; margin-bottom: 5px; }
+
+        /* BGM 컨트롤러 */
+        #bgm-ctrl {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border: 1px solid var(--main-red);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="horror-bgm" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" type="audio/mpeg">
+        </audio>
+
+    <div id="bgm-ctrl" onclick="toggleBGM()">🎵 BGM ON/OFF</div>
+
+    <div id="intro">
+        <img src="https://i.ifh.cc/vlM2so.jpg" alt="백야 피의 동호회" class="title-img">
+        <button class="enter-btn" onclick="startStory()">입장하기</button>
+    </div>
+
+    <div id="main-content">
+        
+        <section id="story">
+            <h2>STORY</h2>
+            <div class="content-box">
+                <p>동호회원들과 여행을 가던 중 모두가 잠들고, 밤에 정체불명의 산속 폐교에서 깨어난다.<br>
+                폐교 로비에서 방송이 흘러나오며 <strong>‘살인 게임’</strong>이 시작되었음을 알린다.<br><br>
+                참가자 중 한 명은 ‘술래(살인자)’가 되어 매일 밤 12시 이후 누군가를 죽여야 하며, 실패하면 본인이 죽는다.<br>
+                술래가 아닌 사람들은 밤 12시 전 반드시 잠들어야 하고, 아침 8시에 기상한다.<br>
+                이곳에서 탈출하려면 숨어 있는 흑막을 찾아 진실을 밝혀야 한다.</p>
+            </div>
+        </section>
+
+        <section id="rules">
+            <h2>RULES</h2>
+            <div class="content-box">
+                <ul>
+                    <li><strong>참가자:</strong> 총 11명 (술래 1명 / 생존자 10명)</li>
+                    <li><strong>술래:</strong> 매일 00:00 ~ 08:00 사이, 반드시 1명을 살해해야 함. 실패 시 본인 사망.</li>
+                    <li><strong>생존자:</strong> 00:00 전 반드시 지정된 숙소에서 취침. 08:00 기상 방송과 함께 활동 시작.</li>
+                    <li><strong>통신:</strong> 외부 연락망 완전 차단 (휴대폰 사용 불가).</li>
+                    <li><strong>탈출 조건:</strong> 술래 제거만으로는 불가. '백야회 집단 실종 사건'의 진실을 밝히고 <strong>'흑막'</strong>을 찾아내야 함.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="map">
+            <h2>FLOOR GUIDE</h2>
+            <div class="content-box">
+                <table class="map-table">
+                    <tr><td class="floor">1F (시스템)</td><td>로비, 식당, 교무실, 보건실, 방송실</td></tr>
+                    <tr><td class="floor">2F (가해자)</td><td>회의실, 사진실, 일반 교실</td></tr>
+                    <tr><td class="floor">3F (생존)</td><td>남/여 기숙사(개인방), 샤워실, 비밀 복도</td></tr>
+                    <tr><td class="floor">별관 (진실)</td><td>체육관, 도서관</td></tr>
+                    <tr><td class="floor">옥상</td><td>공개되지 않은 공간</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="characters">
+            <h2>CHARACTERS</h2>
+            <div class="char-grid">
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/0/2" class="char-img">
+                    <div class="char-info">
+                        <h3>신지은 (26/여/165)</h3>
+                        <div class="char-detail">ISTJ | 1w9 | 총무</div>
+                        <div class="char-detail"><strong>외모:</strong> 흑발, 청안, 회색 터틀넥, 블랙 코트</div>
+                        <div class="char-detail"><strong>성격:</strong> 신중함, 이성적 | <strong>위치:</strong> 교무실</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/1/2" class="char-img">
+                    <div class="char-info">
+                        <h3>김진우 (29/남/178)</h3>
+                        <div class="char-detail">ENFJ | 1w2 | 회장</div>
+                        <div class="char-detail"><strong>외모:</strong> 안경, 흑발, 갈색눈, 니트조끼</div>
+                        <div class="char-detail"><strong>성격:</strong> 친절, 정의감, 책임감 과다</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/6/2" class="char-img">
+                    <div class="char-info">
+                        <h3>이민영 (27/여/168)</h3>
+                        <div class="char-detail">ESFP | 3w4 | 홍보 담당</div>
+                        <div class="char-detail"><strong>외모:</strong> 보라색 머리/눈, 니트 원피스</div>
+                        <div class="char-detail"><strong>성격:</strong> 자기중심적, 감정적, 주목욕구</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/8/2" class="char-img">
+                    <div class="char-info">
+                        <h3>박유라 (28/여/162)</h3>
+                        <div class="char-detail">ENFP | 7w8 | 분위기 메이커</div>
+                        <div class="char-detail"><strong>외모:</strong> 민트색 머리, 노란꽃 핀, 분홍 목폴라</div>
+                        <div class="char-detail"><strong>성격:</strong> 사교적, 거짓말 능숙, 감정 숨김</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/2/2" class="char-img">
+                    <div class="char-info">
+                        <h3>하소연 (24/여/155)</h3>
+                        <div class="char-detail">ISFP | 6w7 | 막내</div>
+                        <div class="char-detail"><strong>외모:</strong> 백금발, 핑크색 눈, 핑크 후드</div>
+                        <div class="char-detail"><strong>성격:</strong> 의존적, 불안함, 눈치봄</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/9/2" class="char-img">
+                    <div class="char-info">
+                        <h3>안보미 (28/여/170)</h3>
+                        <div class="char-detail">ISFJ | 6w7 | 응급처치</div>
+                        <div class="char-detail"><strong>외모:</strong> 백금발, 적안, 가디건 | <strong>위치:</strong> 보건실</div>
+                        <div class="char-detail"><strong>성격:</strong> 배려심, 냉정함, 상황판단 빠름</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/3/2" class="char-img">
+                    <div class="char-info">
+                        <h3>마동필 (34/남/185)</h3>
+                        <div class="char-detail">ESTP | 2w1 | 운동 담당</div>
+                        <div class="char-detail"><strong>외모:</strong> 적발, 적안, 민소매, 붕대 | <strong>위치:</strong> 체육관</div>
+                        <div class="char-detail"><strong>성격:</strong> 직선적, 충동적, 보호본능</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/5/2" class="char-img">
+                    <div class="char-info">
+                        <h3>오석환 (31/남/175)</h3>
+                        <div class="char-detail">ISTJ | 8w7 | 장비 담당</div>
+                        <div class="char-detail"><strong>외모:</strong> 호박빛 눈동자, 작업조끼 | <strong>위치:</strong> 방송실</div>
+                        <div class="char-detail"><strong>성격:</strong> 소심, 계산적, 생존 우선</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/7/2" class="char-img">
+                    <div class="char-info">
+                        <h3>지진석 (36/남/180)</h3>
+                        <div class="char-detail">INTJ | 6w5 | 전직 형사</div>
+                        <div class="char-detail"><strong>외모:</strong> 백금발, 흑안, 트렌치코트</div>
+                        <div class="char-detail"><strong>성격:</strong> 의심 많음, 집요함, 논리적</div>
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <img src="https://igx.kr/r/zN/4/2" class="char-img">
+                    <div class="char-info">
+                        <h3>유지수 (27/여/159)</h3>
+                        <div class="char-detail">INFJ | 5w4 | 기록 담당</div>
+                        <div class="char-detail"><strong>외모:</strong> 백발, 금안, 카메라 | <strong>위치:</strong> 사진실</div>
+                        <div class="char-detail"><strong>성격:</strong> 관찰력 뛰어남, 말수 적음, 비밀 많음</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const bgm = document.getElementById('horror-bgm');
+
+        function startStory() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            bgm.play();
+        }
+
+        function toggleBGM() {
+            if (bgm.paused) {
+                bgm.play();
+            } else {
+                bgm.pause();
+            }
+        }
+    </script>
+</body>
+</html>
